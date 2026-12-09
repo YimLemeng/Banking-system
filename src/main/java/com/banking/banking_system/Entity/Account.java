@@ -2,6 +2,7 @@ package com.banking.banking_system.Entity;
 
 import com.banking.banking_system.Entity.Enum.AccountStatus;
 import com.banking.banking_system.Entity.Enum.AccountType;
+import com.banking.banking_system.Entity.Enum.Currency;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
@@ -26,9 +27,21 @@ public class Account extends BaseEntity {
     @Column(nullable = false)
     private AccountType accountType;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    @Builder.Default
+    private Currency currency = Currency.USD;
+
     @Column(nullable = false, precision = 19, scale = 4)
     @Builder.Default
     private BigDecimal balance = BigDecimal.ZERO;
+
+    @Column(precision = 19, scale = 4)
+    private BigDecimal dailyLimit;
+
+    @Column(precision = 5, scale = 2)
+    @Builder.Default
+    private BigDecimal interestRate = new BigDecimal("1.50");
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
