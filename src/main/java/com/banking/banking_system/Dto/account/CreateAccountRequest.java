@@ -1,6 +1,7 @@
 package com.banking.banking_system.Dto.account;
 
 import com.banking.banking_system.Entity.Enum.AccountType;
+import com.banking.banking_system.Entity.Enum.Currency;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -20,6 +21,10 @@ public class CreateAccountRequest {
 
     @NotNull(message = "Account type is required (e.g. SAVINGS, CHECKING")
     private AccountType accountType;
+
+    private Currency currency;
+
+    private BigDecimal dailyLimit;
 
     private BigDecimal initialDeposit;
 }
